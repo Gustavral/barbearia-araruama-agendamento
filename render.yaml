@@ -1,0 +1,15 @@
+# Render Blueprint — Barbearia Araruama (site estatico)
+# Como usar: este arquivo fica na raiz do repositorio no GitHub.
+# No Render: New > Blueprint > selecione o repositorio e este arquivo.
+# Nao precisa de variavel de ambiente, build ou servidor.
+services:
+  - type: web
+    name: barbearia-araruama-agendamento
+    runtime: static
+    plan: free
+    buildCommand: echo "site estatico - sem build"
+    staticPublishPath: .
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
